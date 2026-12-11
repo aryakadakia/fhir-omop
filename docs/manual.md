@@ -11,7 +11,7 @@ A system that converts clinical data from the format hospitals use for exchange 
 1.  [01 · What this is, in plain language](#s1)
 2.  [02 · The vocabulary — the part that does the work](#s2)
 3.  [03 · What's in the box](#s3)
-4.  [04 · How the ETL runs: nine passes](#s4)
+4.  [04 · How the ETL runs: twelve passes](#s4)
 5.  [05 · What it produced, table by table](#s5)
 6.  [06 · The derived tables](#s6)
 7.  [07 · Running it: every command](#s7)
@@ -120,7 +120,7 @@ Every file, and what it is for.
 
 Core engine — src/fhir_omop/
 
-**etl.py** — The orchestrator. Reads bundles, runs nine passes in order, writes rows in batches. 481 lines, and the only file that knows about the pipeline as a whole.
+**etl.py** — The orchestrator. Reads bundles, runs twelve passes in order across four sweeps of the input, writes rows in batches. 527 lines, and the only file that knows about the pipeline as a whole.
 
 **vocab.py** — All concept resolution. Translates FHIR code-system URIs to OMOP vocabulary names, looks up codes, follows `Maps to`, checks domains. Memoised, because a quarter-million resources resolve against about a thousand distinct codes.
 
@@ -180,7 +180,7 @@ Documentation
 
 **docs/bugs-found.md** — Every defect found during construction, grouped by how it was found, plus what looked like a defect and was not.
 
-## How the ETL runs: nine passes
+## How the ETL runs: twelve passes
 
 The order is forced by the data, not chosen for convenience.
 
